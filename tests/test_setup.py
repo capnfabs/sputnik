@@ -66,7 +66,8 @@ class SetupTest(unittest.TestCase):
         self.install()
         self.assertIn("@sputnik/core.md", (self.app / "AGENTS.md").read_text().splitlines())
         self.assertFalse((self.app / "CLAUDE.md").exists())
-        self.assertTrue((self.app / ".claude/skills/update-sputnik/SKILL.md").is_file())
+        for skill in REPO.glob("skills/*"):
+            self.assertTrue((self.app / ".claude/skills" / skill.name / "SKILL.md").is_file(), skill.name)
         for f in ["spec.md", "tasks/index.md", "tasks/done/index.md", "decisions"]:
             self.assertTrue((self.app / f).exists(), f)
 
@@ -119,7 +120,9 @@ class SetupTest(unittest.TestCase):
         self.commit(self.upstream)
         self.run_in(self.app, "git", "submodule", "update", "-q", "--remote", "sputnik")
         self.setup_app()
-        self.assertEqual([p.name for p in (self.app / ".claude/skills").iterdir()], ["renamed"])
+        links = self.app / ".claude/skills"
+        self.assertFalse((links / "update-sputnik").is_symlink())
+        self.assertTrue((links / "renamed/SKILL.md").is_file())
 
     def test_hook_fills_new_clones_and_worktrees(self):
         self.install()
