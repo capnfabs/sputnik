@@ -6,7 +6,7 @@
 ## Project management
 
 - `spec.md` contains the core program specification.
-- `tasks/` is a lightweight task tracker, use `tasks/index.md` as the hub and create _new_ tasks as separate markdown files there. Keep task descriptions extremely concise; prefer having to rediscover things to dumping all the context.
+- `tasks/` is a lightweight task tracker, use `tasks/index.md` as the hub and create _new_ tasks as separate markdown files there. Keep task descriptions extremely concise; prefer having to rediscover things to dumping agent-produced context. _Human-supplied_ context is invaluable and as much as possible should be included.
 - `decisions/` contains a decision log, each entry is `yyyy-mm-dd-$summary.md`. Each shouldn't be more than two paragraphs long, but prefer to be concise. Tag each with a line that says "Decision-maker: human | agent (unreviewed) | agent (reviewed)" (choose one).
 - Keep stale knowledge out of the way of search:
   - When a task is done, move its file to `tasks/done/`. Don't add an index line for completed tasks.
