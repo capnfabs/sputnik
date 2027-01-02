@@ -29,7 +29,6 @@ printf '{{"hookSpecificOutput":{{"hookEventName":"SessionStart","reloadSkills":t
 STARTERS = {
     "spec.md": "",
     "tasks/index.md": "# Tasks\n",
-    "tasks/done/index.md": "# Done\n",
     "decisions/.gitkeep": "",
 }
 

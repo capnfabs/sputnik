@@ -68,8 +68,9 @@ class SetupTest(unittest.TestCase):
         self.assertFalse((self.app / "CLAUDE.md").exists())
         for skill in REPO.glob("skills/*"):
             self.assertTrue((self.app / ".claude/skills" / skill.name / "SKILL.md").is_file(), skill.name)
-        for f in ["spec.md", "tasks/index.md", "tasks/done/index.md", "decisions"]:
+        for f in ["spec.md", "tasks/index.md", "decisions"]:
             self.assertTrue((self.app / f).exists(), f)
+        self.assertFalse((self.app / "tasks/done/index.md").exists())
 
     def test_running_again_changes_nothing(self):
         self.install()
